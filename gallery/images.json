@@ -110,5 +110,26 @@
     "category": "Portrait",
     "w": 6000,
     "h": 4000
+  },
+  {
+    "file": "chin-on-hands.jpg",
+    "caption": "Chin On Hands",
+    "category": "Portrait",
+    "w": 2000,
+    "h": 1333
+  },
+  {
+    "file": "pink-stripes.jpg",
+    "caption": "Pink Stripes",
+    "category": "Portrait",
+    "w": 1500,
+    "h": 2000
+  },
+  {
+    "file": "soft-waves.jpg",
+    "caption": "Soft Waves",
+    "category": "Portrait",
+    "w": 1125,
+    "h": 2000
   }
 ]
