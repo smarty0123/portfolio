@@ -72,9 +72,15 @@
     appendBatch();
   }
 
-  // Real caption, or null when it's just a camera filename like "IMG 1026"
-  const CAMERA_NAME = /^(IMG|DSC|DSCF|PXL)[\s_-]?\d+$/i;
-  const realCaption = (img) => (img.caption && !CAMERA_NAME.test(img.caption.trim()) ? img.caption : null);
+  // Real caption, or null when it's just a file name: a camera name like
+  // "IMG 1026", a bare number, or the gallery's own "<Category> NN"
+  const CAMERA_NAME = /^((IMG|DSC|DSCF|PXL)[\s_-]?)?\d+$/i;
+  const isFileName = (img, c) =>
+    CAMERA_NAME.test(c) || (img.category && new RegExp('^' + img.category + '\\s+\\d+$', 'i').test(c));
+  const realCaption = (img) => {
+    const c = (img.caption || '').trim();
+    return c && !isFileName(img, c) ? c : null;
+  };
   const describe = (img) => realCaption(img) || (img.category ? img.category + ' photo' : 'Photo');
 
   function el(tag, className, text) {
